@@ -1,0 +1,524 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuadPulse // Student Event Telemetry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'chrome-ground': '#0B0D11',
+        'chrome-panel': '#12151C',
+        'chrome-elevated': '#181C26',
+        'chrome-hover': '#202634',
+        'chrome-border': '#283040',
+        'chrome-border-bright': '#3D4961',
+        'chrome-ink': '#E6EDF3',
+        'chrome-muted': '#93A1B5',
+        'chrome-alloy': '#CBD5E1',
+        'chrome-alloy-dark': '#0F172A',
+        'chrome-cyan': '#38BDF8',
+        'chrome-cyan-dim': '#0C2B3D',
+        'chrome-emerald': '#34D399',
+        'chrome-emerald-dim': '#092B20',
+        'chrome-amber': '#FBBF24',
+        'chrome-amber-dim': '#2E2007',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '15px', letterSpacing: '0.06em', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;family=JetBrains+Mono:wght@500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-chrome-ground text-chrome-ink font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Chromium Telemetry Navbar -->
+    <header class="sticky top-0 z-30 bg-chrome-panel border-b border-chrome-border">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-6">
+          <a href="../student-events/StudentEvents.html" class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-sm bg-gradient-to-br from-chrome-alloy to-chrome-muted text-chrome-alloy-dark flex items-center justify-center border border-chrome-alloy">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">terminal</span>
+            </span>
+            <span class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-chrome-ink tracking-tight">QUADPULSE // CHROMIUM</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-cyan">GET /api/events · 200 OK</span>
+            </span>
+          </a>
+
+          <nav aria-label="Workspace views" class="hidden md:flex items-center gap-1 border-l border-chrome-border pl-6">
+            <a href="../student-events/StudentEvents.html" class="px-3 py-1.5 rounded-sm bg-chrome-elevated border border-chrome-border-bright text-chrome-cyan">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">01_DISCOVER</span>
+            </a>
+            <a href="../organizer-hub/OrganizerHub.html" class="px-3 py-1.5 rounded-sm text-chrome-muted hover:text-chrome-ink hover:bg-chrome-elevated transition-colors duration-state-change">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">02_ORGANIZER</span>
+            </a>
+            <a href="../admin-reports/AdminReports.html" class="px-3 py-1.5 rounded-sm text-chrome-muted hover:text-chrome-ink hover:bg-chrome-elevated transition-colors duration-state-change">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">03_REPORTS</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Right Corner Switchers: DB users.id Dropdown + Role Dropdown -->
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <button id="db-id-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-db-id" class="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-chrome-elevated border border-chrome-border-bright text-chrome-ink hover:border-chrome-cyan transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-chrome-emerald text-title-md" aria-hidden="true">database</span>
+              <span id="active-db-id" data-design-text-token="mono-md" class="font-mono text-mono-md">8f14e45f-0418</span>
+              <span class="hidden sm:inline-block px-1.5 py-0.5 rounded-xs bg-chrome-emerald-dim text-chrome-emerald border border-chrome-emerald">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">users.id</span>
+              </span>
+              <span class="material-symbols-outlined text-chrome-muted text-title-md" aria-hidden="true">expand_more</span>
+            </button>
+
+            <ul role="menu" id="menu-db-id" hidden class="absolute right-0 mt-2 w-80 bg-chrome-elevated border border-chrome-border-bright rounded-md py-1.5 shadow-lg z-40">
+              <li role="presentation" class="px-3 py-1.5 border-b border-chrome-border">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted uppercase">SELECT id, email FROM users</span>
+              </li>
+              <li role="menuitem" data-db-id="8f14e45f-0418" data-db-email="maya.lin@uni.edu" class="db-id-option flex items-center justify-between gap-2 px-3 py-2.5 bg-chrome-hover text-chrome-cyan cursor-pointer">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">8f14e45f-0418</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted">maya.lin@uni.edu</span>
+              </li>
+              <li role="menuitem" data-db-id="3a92c10d-0892" data-db-email="devon.b@uni.edu" class="db-id-option flex items-center justify-between gap-2 px-3 py-2.5 text-chrome-ink hover:bg-chrome-hover cursor-pointer">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">3a92c10d-0892</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted">devon.b@uni.edu</span>
+              </li>
+              <li role="menuitem" data-db-id="7c41b82e-1140" data-db-email="priya.nair@uni.edu" class="db-id-option flex items-center justify-between gap-2 px-3 py-2.5 text-chrome-ink hover:bg-chrome-hover cursor-pointer">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">7c41b82e-1140</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted">priya.nair@uni.edu</span>
+              </li>
+              <li role="menuitem" data-db-id="9e05f31a-1503" data-db-email="lucas.v@uni.edu" class="db-id-option flex items-center justify-between gap-2 px-3 py-2.5 text-chrome-ink hover:bg-chrome-hover cursor-pointer">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">9e05f31a-1503</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted">lucas.v@uni.edu</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="relative">
+            <button id="role-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-role" class="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-gradient-to-b from-chrome-alloy to-chrome-muted text-chrome-alloy-dark border border-chrome-alloy hover:opacity-95 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield_person</span>
+              <span data-design-text-token="label-lg" class="font-mono text-label-lg">ROLE: STUDENT</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+            </button>
+
+            <ul role="menu" id="menu-role" hidden class="absolute right-0 mt-2 w-56 bg-chrome-elevated border border-chrome-border-bright rounded-md py-1.5 shadow-lg z-40">
+              <li role="presentation" class="px-3 py-1.5 border-b border-chrome-border">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted uppercase">SWITCH_ROLE</span>
+              </li>
+              <li role="menuitem">
+                <a href="../student-events/StudentEvents.html" class="flex items-center justify-between gap-2 px-3 py-2.5 bg-chrome-hover text-chrome-cyan">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">student</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+                </a>
+              </li>
+              <li role="menuitem">
+                <a href="../organizer-hub/OrganizerHub.html" class="flex items-center justify-between gap-2 px-3 py-2.5 text-chrome-ink hover:bg-chrome-hover">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">organizer</span>
+                </a>
+              </li>
+              <li role="menuitem">
+                <a href="../admin-reports/AdminReports.html" class="flex items-center justify-between gap-2 px-3 py-2.5 text-chrome-ink hover:bg-chrome-hover">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">admin</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Command Deck -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left 9 Columns: Featured Telemetry + Filter Matrix + Event Modules -->
+      <div class="lg:col-span-9 flex flex-col gap-6">
+
+        <!-- Featured Live Event Module -->
+        <article class="bg-chrome-panel border border-chrome-border-bright rounded-md overflow-hidden grid grid-cols-1 md:grid-cols-12">
+          <div class="md:col-span-5 h-56 md:h-auto bg-chrome-elevated overflow-hidden border-b md:border-b-0 md:border-r border-chrome-border">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBV-htyEzGVkmRJqVBnrK0TBH4dMgMxLiOe1SCq6Kt0jZKSBeSFDts-vwUKC6HVsM70e5J63qGTitW8kHhj0guGEzNfQXWnnleWkerOh_X5UblTKqksa1r9fLxyuvZ7_lVavMzPQ0AcIYsj29HWisk-IkjLxBXgGD3VVpTp7o9NRqcFrN30Qk4zh0jx8JI87rcKdIAqAICy86jtevDVPLWNKprcsQza9TWgbaRKMuiExaCMN4m6gPXJgw" alt="AI Builders Hackathon Kickoff" class="w-full h-full object-cover opacity-90">
+          </div>
+          <div class="md:col-span-7 p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-xs bg-chrome-cyan-dim border border-chrome-cyan text-chrome-cyan">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">STATUS: OPEN // LIVE</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted tabular-nums">evt_91a4 · 142/160</span>
+              </div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-chrome-ink text-balance">
+                AI Builders Hackathon Kickoff
+              </h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-chrome-muted text-pretty">
+                Form teams in 15 minutes, grab wood-fired pizza, and ship a working campus prototype by Sunday noon at Eng Hall 204.
+              </p>
+              <div class="flex flex-col gap-1 pt-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted">CAPACITY_UTILIZATION</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-cyan tabular-nums">88.8%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-chrome-elevated overflow-hidden">
+                  <div class="h-full bg-chrome-cyan w-[88%]"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-chrome-border">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted">FRI DEC 04 · 18:30 PST</span>
+              <button data-event-id="evt_91a4" data-registered="false" type="button" class="rsvp-btn inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-gradient-to-b from-chrome-alloy to-chrome-muted text-chrome-alloy-dark border border-chrome-alloy hover:opacity-95 transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                <span data-design-text-token="label-lg" class="font-mono text-label-lg">POST /registrations</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Technical Filter Matrix -->
+        <section aria-label="Filter events" class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-chrome-border">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-filter="all" class="filter-chip px-3 py-1.5 rounded-sm bg-chrome-cyan-dim border border-chrome-cyan text-chrome-cyan">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">ALL_EVENTS</span>
+            </button>
+            <button type="button" data-filter="registered" class="filter-chip px-3 py-1.5 rounded-sm bg-chrome-panel border border-chrome-border text-chrome-muted hover:text-chrome-ink">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">ME/REGISTRATIONS</span>
+            </button>
+            <button type="button" data-filter="Tech" class="filter-chip px-3 py-1.5 rounded-sm bg-chrome-panel border border-chrome-border text-chrome-muted hover:text-chrome-ink">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">TECH_LABS</span>
+            </button>
+            <button type="button" data-filter="Music" class="filter-chip px-3 py-1.5 rounded-sm bg-chrome-panel border border-chrome-border text-chrome-muted hover:text-chrome-ink">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">MUSIC_FILM</span>
+            </button>
+            <button type="button" data-filter="Social" class="filter-chip px-3 py-1.5 rounded-sm bg-chrome-panel border border-chrome-border text-chrome-muted hover:text-chrome-ink">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">SOCIAL</span>
+            </button>
+          </div>
+
+          <div class="relative w-full sm:w-64">
+            <span class="material-symbols-outlined text-chrome-muted text-title-md absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="event-search" type="search" placeholder="grep event_title..." aria-label="Search events" class="w-full pl-8 pr-3 py-1.5 rounded-sm bg-chrome-panel border border-chrome-border font-mono text-mono-sm text-chrome-ink placeholder:text-chrome-muted focus:border-chrome-cyan focus:ring-0">
+          </div>
+        </section>
+
+        <!-- 2-Column Chromium Event Modules -->
+        <section aria-label="Event catalog" class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch" id="events-grid">
+
+          <article data-category="Music" class="event-card bg-chrome-panel border border-chrome-border rounded-md overflow-hidden flex flex-col justify-between h-full hover:border-chrome-border-bright transition-colors duration-state-change">
+            <div>
+              <div class="h-40 w-full bg-chrome-elevated overflow-hidden border-b border-chrome-border">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCso5i3mTbCyp8s9wloZhlp_55GzTRQPczel60ReKTHCxcdBKRxpXLWlqAXjDjlWoufrTj5dSu3MItu3R0XXgL9Xvw9s85V6QR4mkcAodmbq6-J2D9ftsp9OTCXVXmSslXzJS7g3Aq_A201Vn9OseX949Sgg03sqDiGgHwsfR7Hu2YQ5GyNN5m-DBeGJJ8Gd4CwJvDxQHMIE5pzAtZ9wj3nVbPlXjgpGqYyeL3Wyq0tVagQ-D7xAjCYYIRM" alt="Sunset Rooftop Acoustic Jam" class="w-full h-full object-cover opacity-90">
+              </div>
+              <div class="p-5 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-cyan">SAT DEC 05 · 17:00</span>
+                  <span class="px-2 py-0.5 rounded-xs bg-chrome-amber-dim border border-chrome-amber text-chrome-amber">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">near_full</span>
+                  </span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-chrome-ink text-balance">Sunset Rooftop Acoustic Jam</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-chrome-muted text-pretty">
+                  Three student indie bands live on Student Union West Terrace.
+                </p>
+              </div>
+            </div>
+            <footer class="px-5 pb-4 pt-3 border-t border-chrome-border flex items-center justify-between gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted tabular-nums">108 / 120 cap</span>
+              <button data-event-id="evt_28b2" data-registered="true" type="button" class="rsvp-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-chrome-emerald-dim border border-chrome-emerald text-chrome-emerald">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">201 REGISTERED</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-category="Social" class="event-card bg-chrome-panel border border-chrome-border rounded-md overflow-hidden flex flex-col justify-between h-full hover:border-chrome-border-bright transition-colors duration-state-change">
+            <div>
+              <div class="h-40 w-full bg-chrome-elevated overflow-hidden border-b border-chrome-border">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAeP-bOmZDHvYh4Jxe6zpb-ZeXhbZyzj7MYphUnAhopwHUYw_RVkwqBKzK0cNoUGoywQP6gtNgTNPJP0UxaOIV3BigKVF8a9-YW_cKj58QDZ8UfAh_1IrsxhNa2MM2QZZRfeb9kxbe9OudUK4iQCJcYZEVRwoLv5YF7uiagVf9PV1xRTmO-PAaJhiCVcvbNFqLw7ZlbOvFRvhMRcByDgtkip2KWzelA85SF80TCAvPwd86XrTSX0JQmLDY" alt="Boba and Startup Pitch Night" class="w-full h-full object-cover opacity-90">
+              </div>
+              <div class="p-5 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-cyan">MON DEC 07 · 19:00</span>
+                  <span class="px-2 py-0.5 rounded-xs bg-chrome-emerald-dim border border-chrome-emerald text-chrome-emerald">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">open</span>
+                  </span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-chrome-ink text-balance">Boba &amp; Startup Pitch Night</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-chrome-muted text-pretty">
+                  60-second student founder pitches with boba at Founders Lounge.
+                </p>
+              </div>
+            </div>
+            <footer class="px-5 pb-4 pt-3 border-t border-chrome-border flex items-center justify-between gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted tabular-nums">66 / 100 cap</span>
+              <button data-event-id="evt_44c9" data-registered="false" type="button" class="rsvp-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-gradient-to-b from-chrome-alloy to-chrome-muted text-chrome-alloy-dark border border-chrome-alloy">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">REGISTER</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-category="Tech" class="event-card bg-chrome-panel border border-chrome-border rounded-md overflow-hidden flex flex-col justify-between h-full hover:border-chrome-border-bright transition-colors duration-state-change">
+            <div>
+              <div class="h-40 w-full bg-chrome-elevated overflow-hidden border-b border-chrome-border">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzJyvygSIfOAkHxHf9-iPbVP6ffo-fKJ314zBowNTrXVJOJJzH7pME6TprLr8BNOUvZLOhW0ZrjJj2DyzAXIs-3CBKF5VaPinYkwYCd1W1q4YbKaj94euPGuIBLKOJabnnqPlf8Ts83DNwsebqK5zVywJk7i5-Cu9VK2t6mnULr2m9XD7dsZlr1gsP-jMn8amfDQPiQGW0LSUYY888p_0b2FtyKGY0PJ87eeqrW6BlLr4dV4-8qT-2" alt="Autonomous Rover Open House" class="w-full h-full object-cover opacity-90">
+              </div>
+              <div class="p-5 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-cyan">WED DEC 09 · 16:30</span>
+                  <span class="px-2 py-0.5 rounded-xs bg-chrome-amber-dim border border-chrome-amber text-chrome-amber">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">near_full</span>
+                  </span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-chrome-ink text-balance">Autonomous Rover Open House</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-chrome-muted text-pretty">
+                  Test-drive the spring competition rover in Makerspace B.
+                </p>
+              </div>
+            </div>
+            <footer class="px-5 pb-4 pt-3 border-t border-chrome-border flex items-center justify-between gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted tabular-nums">51 / 60 cap</span>
+              <button data-event-id="evt_77f1" data-registered="true" type="button" class="rsvp-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-chrome-emerald-dim border border-chrome-emerald text-chrome-emerald">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">201 REGISTERED</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-category="Music" class="event-card bg-chrome-panel border border-chrome-border rounded-md overflow-hidden flex flex-col justify-between h-full hover:border-chrome-border-bright transition-colors duration-state-change">
+            <div>
+              <div class="h-40 w-full bg-chrome-elevated overflow-hidden border-b border-chrome-border">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZIHQfvPC2KQFQhmyXENFZuLFvtA5N15wOdmfUX7PjmMlnq9JPJBiC8S2iFizcbYpcIu_UQ2uA5s5PHj5sK-v83skc6d3atxhWriJGg2wfcdZuvn24RukljOR10A_eN_pUqTicbDjzq54-jDeUC1lQlf6OwkHzinxBiMF71b5F8_Dz16zsJEGW4ucnDcgWeYjvQZVCQTtqP-ZnlDpGQUKJcDs4KYizoic-MJl4jQvm14rJyDS8IXZ9yg" alt="Quad Twilight Indie Film Night" class="w-full h-full object-cover opacity-90">
+              </div>
+              <div class="p-5 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-cyan">THU DEC 10 · 19:30</span>
+                  <span class="px-2 py-0.5 rounded-xs bg-chrome-emerald-dim border border-chrome-emerald text-chrome-emerald">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">open</span>
+                  </span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-chrome-ink text-balance">Quad Twilight Indie Film Night</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-chrome-muted text-pretty">
+                  Student short-film showcase under string lights on Main Lawn.
+                </p>
+              </div>
+            </div>
+            <footer class="px-5 pb-4 pt-3 border-t border-chrome-border flex items-center justify-between gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted tabular-nums">72 / 120 cap</span>
+              <button data-event-id="evt_82d0" data-registered="false" type="button" class="rsvp-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-gradient-to-b from-chrome-alloy to-chrome-muted text-chrome-alloy-dark border border-chrome-alloy">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">REGISTER</span>
+              </button>
+            </footer>
+          </article>
+
+        </section>
+      </div>
+
+      <!-- Right 3 Columns: Live API & Registration Telemetry Rail -->
+      <aside class="lg:col-span-3 flex flex-col gap-5">
+        <section class="bg-chrome-panel border border-chrome-border-bright rounded-md p-5 flex flex-col gap-4">
+          <header class="flex items-center justify-between border-b border-chrome-border pb-3">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted uppercase">ACTIVE_IDENTITY</span>
+            <span class="w-2 h-2 rounded-full bg-chrome-emerald"></span>
+          </header>
+          <div class="flex flex-col gap-1">
+            <span id="student-email-display" data-design-text-token="mono-md" class="font-mono text-mono-md text-chrome-ink">maya.lin@uni.edu</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-cyan">role: student · auth: bypassed</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <div class="p-3 rounded-sm bg-chrome-elevated border border-chrome-border">
+              <p id="registered-count" data-design-text-token="headline-md" class="font-headline text-headline-md text-chrome-emerald tabular-nums">2</p>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted">REG_COUNT</span>
+            </div>
+            <div class="p-3 rounded-sm bg-chrome-elevated border border-chrome-border">
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-chrome-cyan tabular-nums">3w</p>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted">STREAK</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-chrome-panel border border-chrome-border rounded-md p-5 flex flex-col gap-3">
+          <header class="flex items-center justify-between border-b border-chrome-border pb-3">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted uppercase">API_TELEMETRY_LOG</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-emerald">LIVE</span>
+          </header>
+          <ul id="api-log" class="flex flex-col gap-2.5">
+            <li class="p-2.5 rounded-sm bg-chrome-elevated border border-chrome-border flex flex-col gap-1">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-emerald">200 OK · GET /api/events</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted">5 rows fetched · 14ms</span>
+            </li>
+            <li class="p-2.5 rounded-sm bg-chrome-elevated border border-chrome-border flex flex-col gap-1">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-cyan">200 OK · GET /api/me/registrations</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted">user_id: 8f14e45f-0418</span>
+            </li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      function setupDropdown(triggerId, menuId) {
+        var trigger = document.getElementById(triggerId);
+        var menu = document.getElementById(menuId);
+        if (!trigger || !menu) return;
+        trigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var expanded = trigger.getAttribute('aria-expanded') === 'true';
+          document.querySelectorAll('[aria-haspopup="true"]').forEach(function (btn) {
+            btn.setAttribute('aria-expanded', 'false');
+          });
+          document.querySelectorAll('[role="menu"]').forEach(function (m) {
+            m.setAttribute('hidden', '');
+          });
+          if (!expanded) {
+            trigger.setAttribute('aria-expanded', 'true');
+            menu.removeAttribute('hidden');
+          }
+        });
+      }
+
+      setupDropdown('db-id-trigger', 'menu-db-id');
+      setupDropdown('role-trigger', 'menu-role');
+
+      document.addEventListener('click', function () {
+        document.querySelectorAll('[aria-haspopup="true"]').forEach(function (btn) {
+          btn.setAttribute('aria-expanded', 'false');
+        });
+        document.querySelectorAll('[role="menu"]').forEach(function (m) {
+          m.setAttribute('hidden', '');
+        });
+      });
+
+      var apiLog = document.getElementById('api-log');
+      function pushLog(statusText, detailText, isSuccess) {
+        var li = document.createElement('li');
+        li.className = 'p-2.5 rounded-sm bg-chrome-elevated border border-chrome-border flex flex-col gap-1';
+        var colorClass = isSuccess ? 'text-chrome-emerald' : 'text-chrome-amber';
+        li.innerHTML =
+          '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm ' + colorClass + '">' + statusText + '</span>' +
+          '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted">' + detailText + '</span>';
+        apiLog.prepend(li);
+        if (apiLog.children.length > 4) {
+          apiLog.removeChild(apiLog.lastElementChild);
+        }
+      }
+
+      document.querySelectorAll('.db-id-option').forEach(function (item) {
+        item.addEventListener('click', function () {
+          var id = item.getAttribute('data-db-id');
+          var email = item.getAttribute('data-db-email');
+          document.getElementById('active-db-id').textContent = id;
+          document.getElementById('student-email-display').textContent = email;
+          pushLog('200 OK · GET /api/me/registrations', 'user_id: ' + id, true);
+        });
+      });
+
+      var regCountEl = document.getElementById('registered-count');
+      document.querySelectorAll('.rsvp-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isReg = btn.getAttribute('data-registered') === 'true';
+          var eventId = btn.getAttribute('data-event-id');
+          var current = parseInt(regCountEl.textContent, 10) || 0;
+          if (isReg) {
+            pushLog('409 CONFLICT · POST /api/registrations', 'already registered: ' + eventId, false);
+          } else {
+            btn.setAttribute('data-registered', 'true');
+            btn.className = 'rsvp-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-chrome-emerald-dim border border-chrome-emerald text-chrome-emerald';
+            btn.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">201 REGISTERED</span>';
+            regCountEl.textContent = current + 1;
+            pushLog('201 CREATED · POST /api/registrations', 'event_id: ' + eventId, true);
+          }
+        });
+      });
+
+      var activeFilter = 'all';
+      var searchInput = document.getElementById('event-search');
+      function applyFilters() {
+        var q = (searchInput.value || '').toLowerCase();
+        document.querySelectorAll('.event-card').forEach(function (card) {
+          var cat = card.getAttribute('data-category');
+          var text = card.textContent.toLowerCase();
+          var btn = card.querySelector('.rsvp-btn');
+          var isReg = btn && btn.getAttribute('data-registered') === 'true';
+          var matchCat = activeFilter === 'all' || (activeFilter === 'registered' ? isReg : cat === activeFilter);
+          var matchSearch = !q || text.indexOf(q) !== -1;
+          card.style.display = (matchCat && matchSearch) ? '' : 'none';
+        });
+      }
+
+      document.querySelectorAll('.filter-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeFilter = chip.getAttribute('data-filter');
+          document.querySelectorAll('.filter-chip').forEach(function (c) {
+            c.className = 'filter-chip px-3 py-1.5 rounded-sm bg-chrome-panel border border-chrome-border text-chrome-muted hover:text-chrome-ink';
+          });
+          chip.className = 'filter-chip px-3 py-1.5 rounded-sm bg-chrome-cyan-dim border border-chrome-cyan text-chrome-cyan';
+          applyFilters();
+        });
+      });
+      searchInput.addEventListener('input', applyFilters);
+    })();
+  </script>
+
+
+</body></html>

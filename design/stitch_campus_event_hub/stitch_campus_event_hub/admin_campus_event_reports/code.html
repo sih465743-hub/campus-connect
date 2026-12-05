@@ -1,0 +1,487 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuadPulse // Admin Telemetry Reports</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'chrome-ground': '#0B0D11',
+        'chrome-panel': '#12151C',
+        'chrome-elevated': '#181C26',
+        'chrome-hover': '#202634',
+        'chrome-border': '#283040',
+        'chrome-border-bright': '#3D4961',
+        'chrome-ink': '#E6EDF3',
+        'chrome-muted': '#93A1B5',
+        'chrome-alloy': '#CBD5E1',
+        'chrome-alloy-dark': '#0F172A',
+        'chrome-cyan': '#38BDF8',
+        'chrome-cyan-dim': '#0C2B3D',
+        'chrome-emerald': '#34D399',
+        'chrome-emerald-dim': '#092B20',
+        'chrome-amber': '#FBBF24',
+        'chrome-amber-dim': '#2E2007',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '15px', letterSpacing: '0.06em', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;family=JetBrains+Mono:wght@500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-chrome-ground text-chrome-ink font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Chromium Telemetry Navbar -->
+    <header class="sticky top-0 z-30 bg-chrome-panel border-b border-chrome-border">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-6">
+          <a href="../student-events/StudentEvents.html" class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-sm bg-gradient-to-br from-chrome-alloy to-chrome-muted text-chrome-alloy-dark flex items-center justify-center border border-chrome-alloy">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">terminal</span>
+            </span>
+            <span class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-chrome-ink tracking-tight">QUADPULSE // CHROMIUM</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-cyan">ADMIN_TELEMETRY · LIVE</span>
+            </span>
+          </a>
+
+          <nav aria-label="Workspace views" class="hidden md:flex items-center gap-1 border-l border-chrome-border pl-6">
+            <a href="../student-events/StudentEvents.html" class="px-3 py-1.5 rounded-sm text-chrome-muted hover:text-chrome-ink hover:bg-chrome-elevated transition-colors duration-state-change">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">01_DISCOVER</span>
+            </a>
+            <a href="../organizer-hub/OrganizerHub.html" class="px-3 py-1.5 rounded-sm text-chrome-muted hover:text-chrome-ink hover:bg-chrome-elevated transition-colors duration-state-change">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">02_ORGANIZER</span>
+            </a>
+            <a href="../admin-reports/AdminReports.html" class="px-3 py-1.5 rounded-sm bg-chrome-elevated border border-chrome-border-bright text-chrome-cyan">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">03_REPORTS</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Right Corner Switchers: DB users.id Dropdown + Role Dropdown -->
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <button id="db-id-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-db-id" class="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-chrome-elevated border border-chrome-border-bright text-chrome-ink hover:border-chrome-cyan transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-chrome-emerald text-title-md" aria-hidden="true">database</span>
+              <span id="active-db-id" data-design-text-token="mono-md" class="font-mono text-mono-md">1e90c42a-0003</span>
+              <span class="hidden sm:inline-block px-1.5 py-0.5 rounded-xs bg-chrome-emerald-dim text-chrome-emerald border border-chrome-emerald">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">users.id</span>
+              </span>
+              <span class="material-symbols-outlined text-chrome-muted text-title-md" aria-hidden="true">expand_more</span>
+            </button>
+
+            <ul role="menu" id="menu-db-id" hidden class="absolute right-0 mt-2 w-80 bg-chrome-elevated border border-chrome-border-bright rounded-md py-1.5 shadow-lg z-40">
+              <li role="presentation" class="px-3 py-1.5 border-b border-chrome-border">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted uppercase">SELECT id, email FROM users</span>
+              </li>
+              <li role="menuitem" data-db-id="1e90c42a-0003" data-db-name="affairs@uni.edu" class="db-id-option flex items-center justify-between gap-2 px-3 py-2.5 bg-chrome-hover text-chrome-cyan cursor-pointer">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">1e90c42a-0003</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted">affairs@uni.edu</span>
+              </li>
+              <li role="menuitem" data-db-id="5c12b74d-0011" data-db-name="events.board@uni.edu" class="db-id-option flex items-center justify-between gap-2 px-3 py-2.5 text-chrome-ink hover:bg-chrome-hover cursor-pointer">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">5c12b74d-0011</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted">events.board@uni.edu</span>
+              </li>
+              <li role="menuitem" data-db-id="9a44f88e-0019" data-db-name="dean@uni.edu" class="db-id-option flex items-center justify-between gap-2 px-3 py-2.5 text-chrome-ink hover:bg-chrome-hover cursor-pointer">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">9a44f88e-0019</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted">dean@uni.edu</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="relative">
+            <button id="role-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-role" class="inline-flex items-center gap-2 px-3 py-2 rounded-sm bg-gradient-to-b from-chrome-alloy to-chrome-muted text-chrome-alloy-dark border border-chrome-alloy hover:opacity-95 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-lg" class="font-mono text-label-lg">ROLE: ADMIN</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+            </button>
+
+            <ul role="menu" id="menu-role" hidden class="absolute right-0 mt-2 w-56 bg-chrome-elevated border border-chrome-border-bright rounded-md py-1.5 shadow-lg z-40">
+              <li role="presentation" class="px-3 py-1.5 border-b border-chrome-border">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted uppercase">SWITCH_ROLE</span>
+              </li>
+              <li role="menuitem">
+                <a href="../student-events/StudentEvents.html" class="flex items-center justify-between gap-2 px-3 py-2.5 text-chrome-ink hover:bg-chrome-hover">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">student</span>
+                </a>
+              </li>
+              <li role="menuitem">
+                <a href="../organizer-hub/OrganizerHub.html" class="flex items-center justify-between gap-2 px-3 py-2.5 text-chrome-ink hover:bg-chrome-hover">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">organizer</span>
+                </a>
+              </li>
+              <li role="menuitem">
+                <a href="../admin-reports/AdminReports.html" class="flex items-center justify-between gap-2 px-3 py-2.5 bg-chrome-hover text-chrome-cyan">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">admin</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col gap-8">
+
+      <!-- Admin Header -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-chrome-border">
+        <div class="flex flex-col gap-1">
+          <span id="admin-office-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-cyan uppercase">affairs@uni.edu · admin_id: 1e90c42a-0003</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-chrome-ink text-balance">
+            Campus Event &amp; Engagement Reports
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-chrome-muted text-pretty">
+            Aggregated registration telemetry across users, events, and registrations tables.
+          </p>
+        </div>
+        <button id="export-csv-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm bg-gradient-to-b from-chrome-alloy to-chrome-muted text-chrome-alloy-dark border border-chrome-alloy hover:opacity-95 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+          <span data-design-text-token="label-lg" class="font-mono text-label-lg">EXPORT_CSV</span>
+        </button>
+      </section>
+
+      <!-- KPI Metric Row -->
+      <section aria-label="Key campus metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+        <article class="bg-chrome-panel border border-chrome-border-bright rounded-md p-5 flex flex-col justify-between gap-3 h-full">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted uppercase">TOTAL_REGISTRATIONS</h2>
+            <span class="material-symbols-outlined text-chrome-cyan text-title-lg" aria-hidden="true">how_to_reg</span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-chrome-ink tabular-nums">1,842</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-emerald">+18.4% vs last 30d</p>
+          </div>
+        </article>
+
+        <article class="bg-chrome-panel border border-chrome-border-bright rounded-md p-5 flex flex-col justify-between gap-3 h-full">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted uppercase">ACTIVE_EVENTS</h2>
+            <span class="material-symbols-outlined text-chrome-cyan text-title-lg" aria-hidden="true">event</span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-chrome-ink tabular-nums">42</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted">14 scheduled this week</p>
+          </div>
+        </article>
+
+        <article class="bg-chrome-panel border border-chrome-border-bright rounded-md p-5 flex flex-col justify-between gap-3 h-full">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted uppercase">AVG_FILL_RATE</h2>
+            <span class="material-symbols-outlined text-chrome-emerald text-title-lg" aria-hidden="true">trending_up</span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-chrome-ink tabular-nums">84.6%</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-emerald">peak: Fri 18:00 PST</p>
+          </div>
+        </article>
+
+        <article class="bg-chrome-panel border border-chrome-border-bright rounded-md p-5 flex flex-col justify-between gap-3 h-full">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted uppercase">ACTIVE_ORGANIZERS</h2>
+            <span class="material-symbols-outlined text-chrome-cyan text-title-lg" aria-hidden="true">groups</span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-chrome-ink tabular-nums">29</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted">verified users.role</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Category Engagement Breakdown + Report Table -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Category Attendance Bars -->
+        <aside class="lg:col-span-4 bg-chrome-panel border border-chrome-border rounded-md p-6 flex flex-col gap-5">
+          <header class="border-b border-chrome-border pb-3">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-chrome-ink">Attendance by Category</h2>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted">1,842 rows in registrations</p>
+          </header>
+
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-ink">TECH_HACKATHONS</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-cyan tabular-nums">640 (35%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-chrome-elevated overflow-hidden">
+                <div class="h-full rounded-full bg-chrome-cyan w-[35%]"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-ink">SOCIAL_FOOD</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-emerald tabular-nums">535 (29%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-chrome-elevated overflow-hidden">
+                <div class="h-full rounded-full bg-chrome-emerald w-[29%]"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-ink">MUSIC_FILM</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-amber tabular-nums">405 (22%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-chrome-elevated overflow-hidden">
+                <div class="h-full rounded-full bg-chrome-amber w-[22%]"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-ink">SPORTS</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-chrome-muted tabular-nums">262 (14%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-chrome-elevated overflow-hidden">
+                <div class="h-full rounded-full bg-chrome-alloy w-[14%]"></div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Event Reports Data Table -->
+        <div class="lg:col-span-8 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-chrome-ink">Event Performance Log</h2>
+            <div class="relative w-64">
+              <span class="material-symbols-outlined text-chrome-muted text-title-md absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="report-search" type="search" placeholder="grep organizer_id..." aria-label="Filter report table" class="w-full pl-8 pr-3 py-1.5 rounded-sm bg-chrome-panel border border-chrome-border font-mono text-mono-sm text-chrome-ink placeholder:text-chrome-muted focus:border-chrome-cyan focus:ring-0">
+            </div>
+          </div>
+
+          <div class="bg-chrome-panel border border-chrome-border rounded-md overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-chrome-elevated border-b border-chrome-border">
+                <tr>
+                  <th scope="col" class="px-5 py-3.5 text-chrome-muted">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">events.title</span>
+                  </th>
+                  <th scope="col" class="px-5 py-3.5 text-chrome-muted">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">organizer_id</span>
+                  </th>
+                  <th scope="col" class="px-5 py-3.5 text-chrome-muted">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">status</span>
+                  </th>
+                  <th scope="col" class="px-5 py-3.5 text-chrome-muted text-right">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">reg / cap</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="report-tbody" class="divide-y divide-chrome-border">
+                <tr class="report-row hover:bg-chrome-elevated transition-colors duration-state-change">
+                  <td class="px-5 py-4 text-chrome-ink">
+                    <span data-design-text-token="body-md" class="font-body text-body-md">AI Builders Hackathon Kickoff</span>
+                  </td>
+                  <td class="px-5 py-4 text-chrome-cyan">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">4b71a20e-0109</span>
+                  </td>
+                  <td class="px-5 py-4">
+                    <span class="px-2 py-0.5 rounded-xs bg-chrome-emerald-dim border border-chrome-emerald text-chrome-emerald">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">open</span>
+                    </span>
+                  </td>
+                  <td class="px-5 py-4 text-chrome-ink text-right tabular-nums">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">142 / 160</span>
+                  </td>
+                </tr>
+                <tr class="report-row hover:bg-chrome-elevated transition-colors duration-state-change">
+                  <td class="px-5 py-4 text-chrome-ink">
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Sunset Rooftop Acoustic Jam</span>
+                  </td>
+                  <td class="px-5 py-4 text-chrome-cyan">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">6d33e91c-0244</span>
+                  </td>
+                  <td class="px-5 py-4">
+                    <span class="px-2 py-0.5 rounded-xs bg-chrome-amber-dim border border-chrome-amber text-chrome-amber">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">near_full</span>
+                    </span>
+                  </td>
+                  <td class="px-5 py-4 text-chrome-ink text-right tabular-nums">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">108 / 120</span>
+                  </td>
+                </tr>
+                <tr class="report-row hover:bg-chrome-elevated transition-colors duration-state-change">
+                  <td class="px-5 py-4 text-chrome-ink">
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Boba &amp; Startup Pitch Night</span>
+                  </td>
+                  <td class="px-5 py-4 text-chrome-cyan">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">2a88d40f-0317</span>
+                  </td>
+                  <td class="px-5 py-4">
+                    <span class="px-2 py-0.5 rounded-xs bg-chrome-emerald-dim border border-chrome-emerald text-chrome-emerald">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">open</span>
+                    </span>
+                  </td>
+                  <td class="px-5 py-4 text-chrome-ink text-right tabular-nums">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">66 / 100</span>
+                  </td>
+                </tr>
+                <tr class="report-row hover:bg-chrome-elevated transition-colors duration-state-change">
+                  <td class="px-5 py-4 text-chrome-ink">
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Autonomous Rover Open House</span>
+                  </td>
+                  <td class="px-5 py-4 text-chrome-cyan">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">4b71a20e-0109</span>
+                  </td>
+                  <td class="px-5 py-4">
+                    <span class="px-2 py-0.5 rounded-xs bg-chrome-amber-dim border border-chrome-amber text-chrome-amber">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">near_full</span>
+                    </span>
+                  </td>
+                  <td class="px-5 py-4 text-chrome-ink text-right tabular-nums">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">51 / 60</span>
+                  </td>
+                </tr>
+                <tr class="report-row hover:bg-chrome-elevated transition-colors duration-state-change">
+                  <td class="px-5 py-4 text-chrome-ink">
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Intramural 3v3 Finals</span>
+                  </td>
+                  <td class="px-5 py-4 text-chrome-cyan">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">9c14f02b-0412</span>
+                  </td>
+                  <td class="px-5 py-4">
+                    <span class="px-2 py-0.5 rounded-xs bg-chrome-emerald-dim border border-chrome-emerald text-chrome-emerald">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">open</span>
+                    </span>
+                  </td>
+                  <td class="px-5 py-4 text-chrome-ink text-right tabular-nums">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">135 / 200</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      function setupDropdown(triggerId, menuId) {
+        var trigger = document.getElementById(triggerId);
+        var menu = document.getElementById(menuId);
+        if (!trigger || !menu) return;
+        trigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var expanded = trigger.getAttribute('aria-expanded') === 'true';
+          document.querySelectorAll('[aria-haspopup="true"]').forEach(function (btn) {
+            btn.setAttribute('aria-expanded', 'false');
+          });
+          document.querySelectorAll('[role="menu"]').forEach(function (m) {
+            m.setAttribute('hidden', '');
+          });
+          if (!expanded) {
+            trigger.setAttribute('aria-expanded', 'true');
+            menu.removeAttribute('hidden');
+          }
+        });
+      }
+
+      setupDropdown('db-id-trigger', 'menu-db-id');
+      setupDropdown('role-trigger', 'menu-role');
+
+      document.addEventListener('click', function () {
+        document.querySelectorAll('[aria-haspopup="true"]').forEach(function (btn) {
+          btn.setAttribute('aria-expanded', 'false');
+        });
+        document.querySelectorAll('[role="menu"]').forEach(function (m) {
+          m.setAttribute('hidden', '');
+        });
+      });
+
+      document.querySelectorAll('.db-id-option').forEach(function (item) {
+        item.addEventListener('click', function () {
+          var id = item.getAttribute('data-db-id');
+          var name = item.getAttribute('data-db-name');
+          document.getElementById('active-db-id').textContent = id;
+          document.getElementById('admin-office-label').textContent = name + ' · admin_id: ' + id;
+        });
+      });
+
+      var searchInput = document.getElementById('report-search');
+      searchInput.addEventListener('input', function () {
+        var q = (searchInput.value || '').toLowerCase();
+        document.querySelectorAll('.report-row').forEach(function (row) {
+          row.style.display = !q || row.textContent.toLowerCase().indexOf(q) !== -1 ? '' : 'none';
+        });
+      });
+
+      var exportBtn = document.getElementById('export-csv-btn');
+      exportBtn.addEventListener('click', function () {
+        var label = exportBtn.querySelector('[data-design-text-token]');
+        label.textContent = '200 CSV_EXPORTED';
+        setTimeout(function () {
+          label.textContent = 'EXPORT_CSV';
+        }, 2000);
+      });
+    })();
+  </script>
+
+
+</body></html>
